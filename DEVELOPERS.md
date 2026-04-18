@@ -26,7 +26,7 @@ make run      # desktop app (reel)
 | Path | Role |
 |------|------|
 | `crates/reel-core/` | Media probe, `Project` model, export, sidecar client, logging, optional `ProjectStore`. |
-| `crates/reel-app/` | Slint UI, player threads, session, autosave debouncer, effects. |
+| `crates/reel-app/` | Slint UI, player threads, session, autosave debouncer, effects. **`src/lib.rs`** is the library (`reel_app`); **`src/main.rs`** is the thin `reel` binary calling `reel_app::run()`. Integration tests (`tests/*.rs`, e.g. visual golden PNG) link the library. |
 | `crates/reel-cli/` | `probe` and `swap` commands. |
 | `sidecar/` | `facefusion_bridge.py`, `uv` project, pytest. |
 | `docs/` | User + developer documentation (bundled into Help). |
@@ -39,7 +39,8 @@ make run      # desktop app (reel)
 | `make build` | `cargo build --workspace`. |
 | `make test` | Rust tests + `uv run pytest` in sidecar. |
 | `make lint` | `cargo fmt --check`, `clippy -D warnings`, `ruff`. |
-| `make run` | `cargo run -p reel-app`; session log `reels.session.*.log` is written under the **directory you ran `make` from** (`REEL_LOG_SESSION_DIR`). |
+| `make run` | `cargo run -p reel-app`; session log `reels.session.*.log` is written under the **directory you ran `make` from** (`REEL_LOG_SESSION_DIR`). Optional: `make run ARGS='path/to/media-or-project'` opens that file on launch (forwards to `reel [<path>]`). |
+| `make macos-app` / `make macos-app-release` | **macOS only:** builds `target/Reel.app` with `AppIcon.icns` from `crates/reel-app/ui/assets/knotreels.png`. Finder shows a generic icon for loose binaries under `target/`; use **`open target/Reel.app`** for the real Dock/Finder icon. |
 | `make run-cli ARGS='probe …'` | Run `reel-cli`; same session log directory rule as `make run`. |
 | `make ci` | Lint + test (CI parity). |
 

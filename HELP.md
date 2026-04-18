@@ -13,7 +13,7 @@
 
 | Variable | Purpose |
 |----------|---------|
-| `REEL_OPEN_PATH` | If set to a media file path, opens it on launch (dev/testing). |
+| `REEL_OPEN_PATH` | If set to a file path, opens it on launch when no CLI path is passed. Alternatively run `reel <path>` or `cargo run -p reel-app -- <path>` (at most one path). |
 | `REEL_SIDECAR_DIR` | Override path to `sidecar/` for the desktop app’s Effects pipeline. |
 | `REEL_LOG`, `REEL_LOG_FORMAT`, `REEL_LOG_FILE`, `REEL_LOG_SESSION_DIR`, `REEL_LOG_STDOUT` | `tracing`: session log is **always JSON** (NDJSON); `REEL_LOG_FORMAT` only affects **stdout** when mirrored (see `docs/architecture.md`). |
 | `FACE_FUSION_ROOT` | Optional FaceFusion checkout for sidecar `facefusion` model. |
@@ -24,6 +24,7 @@
 
 Open **Help** in the menu bar for bundled copies of:
 
+- **About Reel…** — version line and short credits (the **Knot Reels** logo appears at the top of every Help window). The main editing window is video-only (no logo strip). **Note:** macOS does not draw per-window title-bar icons in the menu bar; the **Dock** icon for a shipped `.app` uses the bundle’s icon (`make macos-app`).
 - **Features & roadmap** — what works today vs planned.
 - **Keyboard shortcuts** — focus, playback, and multi-track clip moves (`docs/KEYBOARD.md`).
 - **Media formats & tracks** — containers, codecs, subtitles (or lack thereof).
